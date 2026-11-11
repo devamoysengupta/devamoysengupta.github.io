@@ -481,6 +481,16 @@ body.rv-lock{overflow:hidden}
 @media (max-width:760px){.proofgrid{grid-template-columns:minmax(0,1fr)}}
 .proofgrid .shot a{display:block}
 .proofgrid .shot figcaption{line-height:1.5}
+.leaks{margin-top:56px}
+.leaks h3{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.05;margin:10px 0 14px}
+.leaks>p{color:var(--muted);max-width:760px;margin:0 0 22px}
+.leaklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;counter-reset:leak}
+.leaklist li{background:var(--panel);padding:18px 18px 18px 56px;position:relative;color:var(--muted);font-size:15px;counter-increment:leak}
+.leaklist li::before{content:counter(leak);position:absolute;left:18px;top:16px;font-family:var(--display);font-weight:800;font-size:22px;color:var(--meta-soft)}
+.leaklist li b{display:block;color:var(--fg);font-weight:600;margin-bottom:4px}
+.leaklist li:last-child{grid-column:1/-1}
+@media (max-width:760px){.leaklist{grid-template-columns:minmax(0,1fr)}}
+
 
 .dewcase h3{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.05;margin:10px 0 14px}
 .dewcase p{color:var(--muted);margin:0 0 14px}
@@ -726,7 +736,7 @@ body.rv-lock{overflow:hidden}
     <article class="svc-card hot">
       <span class="svc-tag">Start here · November offer</span>
       <h3>Lead Leak Audit</h3>
-      <div class="svc-price">₹2,999<small>or $99 outside India · one-off</small></div>
+      <div class="svc-price">₹3,999<small>or $99 outside India · one-off</small></div>
       <p>I go through your Meta ad account and the last 30 days of leads, and show you where the money is leaking.</p>
       <ul>
         <li>Written report within 48 hours</li>
@@ -750,7 +760,7 @@ body.rv-lock{overflow:hidden}
     </article>
     <article class="svc-card">
       <h3>Monthly Management</h3>
-      <div class="svc-price">₹15,000<small>per month, India · from $499/mo globally</small></div>
+      <div class="svc-price">₹19,999<small>per month, starting price · from $499/mo globally</small></div>
       <p>Ongoing management of your Meta account for real estate or D2C, judged on site visits and sales.</p>
       <ul>
         <li>Daily budget decisions at ad-set level</li>
@@ -767,6 +777,19 @@ body.rv-lock{overflow:hidden}
     <i class="pill gold">India &amp; international</i>
     <i class="pill gold">White-label for agencies</i>
     <i class="pill good">Free 15-minute review</i>
+  </div>
+
+  <div class="leaks" id="leaks">
+    <div class="label"><b>What the audit looks for</b></div>
+    <h3>Five leaks I keep finding in real estate accounts</h3>
+    <p>After running Meta ads for 200+ real estate projects, the same five show up. Most developers don't have a lead problem. Their leads just never turn into site visits.</p>
+    <ol class="leaklist">
+      <li><b>The ad lands on an Instagram profile</b>Buyers should reach a form or WhatsApp, not a profile page they have to figure out.</li>
+      <li><b>No starting price in the ad</b>Without a price, everyone enquires and the sales team spends its day on people who were never in budget.</li>
+      <li><b>The same creative runs for months</b>Cost per lead creeps up as the audience tires. Creative needs a refresh schedule.</li>
+      <li><b>Judged on cost per lead, not cost per site visit</b>A cheap lead nobody answers is the most expensive one you can buy.</li>
+      <li><b>Follow-up that comes a day late</b>A lead called back within minutes is a different lead from one called back tomorrow.</li>
+    </ol>
   </div>
   <p class="svc-fine">November offer: 3 projects only. Prices shown are starting prices; the final quote depends on the number of projects and accounts. Ad spend is always paid by you directly to Meta.</p>
 </section>
