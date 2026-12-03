@@ -593,6 +593,50 @@ body.rv-lock{overflow:hidden}
 .bld.static{height:auto}
 .bld.static .bld-pin{position:relative;height:auto;padding-block:calc(66px + 40px) 60px}
 .bld.static .bld-rail,.bld.static .bld-hint{display:none}
+
+/* v3: ticker, leak check, spotlight, floating CTA */
+.tick{border-bottom:1px solid var(--line);overflow:hidden;background:linear-gradient(90deg,var(--ink),transparent 8%,transparent 92%,var(--ink));position:relative}
+.tick-in{display:flex;width:max-content;animation:tickmove 38s linear infinite}
+.tick:hover .tick-in{animation-play-state:paused}
+.tick-in span{display:inline-flex;align-items:center;gap:14px;padding:14px 22px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tick-in span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--scale);flex:none}
+.tick-in b{color:var(--fg);font-weight:600}
+@keyframes tickmove{to{transform:translateX(-50%)}}
+.tick::before,.tick::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none}
+.tick::before{left:0;background:linear-gradient(90deg,var(--ink),transparent)}
+.tick::after{right:0;background:linear-gradient(270deg,var(--ink),transparent)}
+
+.lk{margin-top:34px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--raise),var(--panel));padding:26px;position:relative}
+.lk h4{margin:0 0 4px;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:24px;line-height:1.1}
+.lk>p{margin:0 0 18px;color:var(--muted);font-size:15px}
+.lk-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start}
+@media (max-width:860px){.lk-grid{grid-template-columns:1fr}}
+.lk-q{display:grid;gap:8px}
+.lk-q button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;font:inherit;font-size:14.5px;color:var(--fg);background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.lk-q button:hover{border-color:var(--meta)}
+.lk-q button i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--dim);display:grid;place-items:center;font-style:normal;font-size:12px;color:transparent;transition:all .2s}
+.lk-q button[aria-pressed=true]{border-color:var(--scale);background:rgba(255,122,89,.09)}
+.lk-q button[aria-pressed=true] i{background:var(--scale);border-color:var(--scale);color:var(--ink)}
+.lk-out{border:1px solid var(--line);border-radius:14px;background:var(--ink);padding:20px;display:grid;gap:12px}
+.lk-score{display:flex;align-items:baseline;gap:6px;font-family:var(--display);font-stretch:112%;font-weight:800}
+.lk-score b{font-size:54px;line-height:1;color:var(--fg)}
+.lk-score span{color:var(--dim);font-size:20px}
+.lk-gauge{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.lk-gauge i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--up),#a06bff,var(--scale));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.lk-verdict{margin:0;font-size:14.5px;color:var(--muted);min-height:66px}
+.lk-verdict strong{color:var(--fg)}
+
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(79,140,255,.16),transparent 62%)}
+.spot:hover::before{opacity:1}
+.btn,.hero-cta .btn{will-change:translate}
+
+.wa-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:99px;background:#25d366;color:#06240f;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 0 rgba(37,211,102,.5);transform:translateY(90px);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.wa-fab svg{width:20px;height:20px}
+.wa-fab.show{transform:none;opacity:1;pointer-events:auto;animation:fabpulse 2.6s ease-out 1.2s infinite}
+@keyframes fabpulse{0%{box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 0 rgba(37,211,102,.5)}70%,100%{box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 16px rgba(37,211,102,0)}}
+body.rv-lock .wa-fab{display:none}
+@media (max-width:520px){.wa-fab span{display:none}.wa-fab{padding:14px}}
+@media (prefers-reduced-motion:reduce){.tick-in{animation:none;flex-wrap:wrap;width:auto}.wa-fab.show{animation:none}}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -701,6 +745,7 @@ body.rv-lock{overflow:hidden}
   </div>
 </div>
 
+<div class="tick" aria-label="Quick facts"><div class="tick-in"><span><b>200+</b> real estate projects</span><span><b>₹60L</b> peak monthly spend paced</span><span><b>14</b> accounts at once</span><span>Meta Ads <b>only</b></span><span>Real estate · D2C · Fashion</span><span>Fully <b>remote</b></span><span>India &amp; international</span><span>Free <b>15-minute</b> ad review</span><span>Taking <b>3</b> projects</span><span><b>200+</b> real estate projects</span><span><b>₹60L</b> peak monthly spend paced</span><span><b>14</b> accounts at once</span><span>Meta Ads <b>only</b></span><span>Real estate · D2C · Fashion</span><span>Fully <b>remote</b></span><span>India &amp; international</span><span>Free <b>15-minute</b> ad review</span><span>Taking <b>3</b> projects</span></div></div>
 <main class="wrap">
 
 <section class="block" id="results">
@@ -880,6 +925,19 @@ body.rv-lock{overflow:hidden}
       <li><b>Judged on cost per lead, not cost per site visit</b>A cheap lead nobody answers is the most expensive one you can buy.</li>
       <li><b>Follow-up that comes a day late</b>A lead called back within minutes is a different lead from one called back tomorrow.</li>
     </ol>
+    <div class="lk" id="lk">
+      <h4>Check your own account in 30 seconds</h4>
+      <p>Tap everything that sounds like your account. Be honest, nobody sees this but you.</p>
+      <div class="lk-grid">
+        <div class="lk-q" id="lkQ"><button type="button" aria-pressed="false" data-i="0"><i aria-hidden="true">✓</i>Our ads land on an Instagram profile, not a form or WhatsApp</button><button type="button" aria-pressed="false" data-i="1"><i aria-hidden="true">✓</i>The ad never shows a starting price</button><button type="button" aria-pressed="false" data-i="2"><i aria-hidden="true">✓</i>We run the same creative for months</button><button type="button" aria-pressed="false" data-i="3"><i aria-hidden="true">✓</i>We judge the account on cost per lead, not per site visit</button><button type="button" aria-pressed="false" data-i="4"><i aria-hidden="true">✓</i>Leads get called back the next day or later</button></div>
+        <div class="lk-out" aria-live="polite">
+          <div class="lk-score"><b id="lkN">0</b><span>/ 5 leaks</span></div>
+          <div class="lk-gauge"><i id="lkG"></i></div>
+          <p class="lk-verdict" id="lkV">Tap the ones that apply and I will tell you what it likely costs you.</p>
+          <a class="btn btn-wa" id="lkWa" href="https://wa.me/917002231479" target="_blank" rel="noopener">Send my result on WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
   </div>
   <p class="svc-fine">The management fee is paid monthly in advance. Ad budget is separate and always paid by you directly to Meta. Quotes for several projects or accounts are agreed up front.</p>
 </section>
@@ -1502,5 +1560,81 @@ body.rv-lock{overflow:hidden}
 })();
 </script>
 
+<a class="wa-fab" id="waFab" href="https://wa.me/917002231479?text=Hi%20Devamoy%2C%20I%20came%20across%20your%20portfolio." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.33-2 1.4-.52.07-1.17.1-1.88-.12a17 17 0 0 1-1.7-.63c-3-1.3-4.94-4.33-5.1-4.53-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.52.25.6.85 2.07.93 2.22.07.15.12.33.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.5-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.08 1.32 2.38 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.8 2.02.96.3.15.5.22.57.35.07.12.07.72-.18 1.42Z"/></svg><span>WhatsApp</span></a>
+
+<script>
+/* v3: leak check, spotlight, magnetic buttons, count-up, floating CTA */
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=matchMedia('(pointer:fine)').matches;
+
+  // leak check
+  var LEAKS=['lands on an Instagram profile','no starting price in the ad','same creative for months','judged on cost per lead, not site visits','follow-up a day late'];
+  var VERD=[
+    '<strong>Clean on the basics.</strong> The next gains come from creative testing and tracking leads all the way to site visits.',
+    '<strong>One leak.</strong> Small on its own, but it quietly taxes every rupee. Usually the fastest fix in the account.',
+    '<strong>Two leaks.</strong> Budget is being spent on people who were never going to visit. Fixable in a couple of weeks.',
+    '<strong>Three leaks.</strong> This is typical for accounts that look busy but do not convert. Worth a proper review.',
+    '<strong>Four leaks.</strong> Most of the spend is working against you. A rebuild will beat tweaking.',
+    '<strong>All five.</strong> The account is leaking at every step. The good news is the upside is large.'
+  ];
+  var q=$('lkQ');
+  if(q){
+    var btns=[].slice.call(q.querySelectorAll('button'));
+    function upd(){
+      var on=btns.filter(function(b){return b.getAttribute('aria-pressed')==='true';});
+      var n=on.length;
+      $('lkN').textContent=n; $('lkG').style.width=(n/5*100)+'%'; $('lkV').innerHTML=n?VERD[n]:'Tap the ones that apply and I will tell you what it likely costs you.';
+      var list=on.map(function(b){return LEAKS[+b.dataset.i];});
+      var msg='Hi Devamoy, I ran the leak check on your portfolio. My account has '+n+' of 5 leaks'+(n?': '+list.join('; '):'')+'. Can you take a look?';
+      $('lkWa').href='https://wa.me/917002231479?text='+encodeURIComponent(msg);
+    }
+    btns.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd();});});
+    upd();
+  }
+
+  // spotlight on cards
+  var spots=[].slice.call(document.querySelectorAll('.svc-card,.chart-card,.lk,.livestats>*,.dewcase>*'));
+  spots.forEach(function(el){
+    el.classList.add('spot');
+    if(getComputedStyle(el).position==='static') el.style.position='relative';
+    if(fine) el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');});
+  });
+
+  // magnetic buttons
+  if(fine && !reduce){
+    [].slice.call(document.querySelectorAll('.hero-cta .btn,.nav-right .btn,.svc-card .btn,.send-btn')).forEach(function(b){
+      b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();var x=(e.clientX-r.left-r.width/2)*.22,y=(e.clientY-r.top-r.height/2)*.35;b.style.translate=x+'px '+y+'px';});
+      b.addEventListener('pointerleave',function(){b.style.translate='0 0';});
+    });
+  }
+
+  // count-up for proof numbers
+  var strongs=[].slice.call(document.querySelectorAll('.proof strong'));
+  function countUp(el){
+    var t=el.textContent, m=t.match(/[\d][\d,]*\.?\d*/); if(!m) return;
+    var raw=m[0], val=parseFloat(raw.replace(/,/g,'')), dec=(raw.split('.')[1]||'').length, comma=raw.indexOf(',')>-1;
+    var pre=t.slice(0,m.index), suf=t.slice(m.index+raw.length), t0=null, dur=1300;
+    function fmt(v){var s=v.toFixed(dec);if(comma)s=Number(s).toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec});return pre+s+suf;}
+    function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(val*e);if(k<1)requestAnimationFrame(step);else el.textContent=t;}
+    el.textContent=fmt(0);requestAnimationFrame(step);
+  }
+  if(!reduce && 'IntersectionObserver' in window && strongs.length){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);io.unobserve(e.target);}});},{threshold:.6});
+    strongs.forEach(function(el){io.observe(el);});
+  }
+
+  // floating WhatsApp
+  var fab=$('waFab'), contact=document.getElementById('contact'), hero=document.getElementById('top');
+  function fabCheck(){
+    var past=scrollY>(hero?hero.offsetHeight*.7:600);
+    var inContact=false;
+    if(contact){var r=contact.getBoundingClientRect();inContact=r.top<innerHeight*.6;}
+    fab.classList.toggle('show',past&&!inContact);
+  }
+  addEventListener('scroll',fabCheck,{passive:true});fabCheck();
+})();
+</script>
 </body>
 </html>
