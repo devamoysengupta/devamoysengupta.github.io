@@ -637,6 +637,85 @@ body.rv-lock{overflow:hidden}
 body.rv-lock .wa-fab{display:none}
 @media (max-width:520px){.wa-fab span{display:none}.wa-fab{padding:14px}}
 @media (prefers-reduced-motion:reduce){.tick-in{animation:none;flex-wrap:wrap;width:auto}.wa-fab.show{animation:none}}
+
+/* v4: concept hero, about, skills, featured work */
+.hero .wrap{padding-block:56px 0}
+.h2{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center;margin-top:0}
+@media (max-width:900px){.h2{grid-template-columns:1fr;gap:34px}}
+.h2-pill{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--meta-soft);background:rgba(79,140,255,.1);border:1px solid rgba(79,140,255,.28);padding:7px 13px;border-radius:8px}
+.h2-pill i{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 10px var(--up)}
+.h2-name{font-family:var(--display);font-stretch:108%;font-weight:800;font-size:clamp(36px,5.6vw,76px);line-height:1.02;letter-spacing:-.02em;margin:22px 0 0}
+.h2-name em{font-style:normal;color:var(--meta-soft)}
+.h2-u{background:linear-gradient(90deg,var(--meta),#a06bff 55%,var(--scale));-webkit-background-clip:text;background-clip:text;color:transparent}
+.h2 .thesis-sub{max-width:46ch;margin-top:20px}
+.h2-tools{margin-top:34px;padding-bottom:44px}
+.h2-tl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tl{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:6px 12px 6px 6px;border-radius:10px;transition:border-color .2s,transform .2s,color .2s}
+.tl:hover{border-color:var(--meta);color:var(--fg);transform:translateY(-2px)}
+.tl i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:700;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:var(--ink);background:var(--c)}
+.h2-vis{position:relative;min-height:520px;display:grid;place-items:center;padding-bottom:70px}
+@media (max-width:900px){.h2-vis{min-height:0;padding-bottom:20px}}
+.h2-orb{position:relative;width:min(100%,430px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 26%,#7fb0ff,var(--meta) 38%,#6a45e0 70%,#3a2a9a);box-shadow:0 0 90px rgba(79,140,255,.38),inset 0 -30px 60px rgba(7,11,22,.35);display:grid;place-items:center;overflow:hidden}
+.h2-orb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 85%,rgba(255,122,89,.55),transparent 55%)}
+.h2-orb span{position:relative;z-index:1;font-family:var(--display);font-stretch:118%;font-weight:900;font-size:clamp(90px,15vw,170px);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(238,242,255,.9);letter-spacing:-.04em}
+.h2-dots{position:absolute;right:2%;top:6%;width:96px;height:96px;background-image:radial-gradient(rgba(156,192,255,.55) 1.5px,transparent 1.6px);background-size:16px 16px;opacity:.7}
+.h2-chip{position:absolute;right:0;top:20%;z-index:3;background:rgba(13,20,40,.92);border:1px solid var(--line);backdrop-filter:blur(8px);border-radius:12px;padding:11px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;display:grid;gap:3px;box-shadow:0 14px 40px rgba(0,0,0,.4);animation:h2float 6s ease-in-out infinite}
+.h2-chip b{font-family:var(--display);font-stretch:112%;font-size:24px;color:var(--up);letter-spacing:0}
+.h2-fl{position:absolute;left:-2%;bottom:0;width:min(86%,420px);z-index:3;animation:h2float 7s ease-in-out infinite reverse}
+.h2-fl .chart-card{border-radius:14px;border:1px solid var(--line);padding:14px 16px 6px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.h2-fl #curve{height:120px}
+.h2-fl .spend{font-size:clamp(22px,3vw,30px)}
+@keyframes h2float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (max-width:900px){.h2-fl{position:relative;left:0;width:100%;margin-top:-60px}.h2-chip{top:6%}.h2-vis{display:block}.h2-orb{margin:0 auto;width:min(78%,360px)}}
+
+.ab{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--ink),#0a1022)}
+.ab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:84px}
+@media (max-width:900px){.ab-grid{grid-template-columns:1fr;gap:34px;padding-block:56px}}
+.ab-h{font-family:var(--display);font-stretch:108%;font-weight:800;font-size:clamp(28px,3.6vw,46px);line-height:1.06;letter-spacing:-.015em;margin:20px 0 14px}
+.ab-p{color:var(--muted);font-size:16.5px;margin:0 0 24px;max-width:50ch}
+.ab-stats{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.ab-stats::before,.ab-stats::after{content:"";position:absolute;background:var(--line)}
+.ab-stats::before{left:50%;top:6%;bottom:6%;width:1px}.ab-stats::after{top:50%;left:4%;right:4%;height:1px}
+.ab-s{display:flex;align-items:center;gap:14px;padding:30px 26px}
+.ab-i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--meta),#6a45e0);color:#fff}
+.ab-i svg{width:22px;height:22px}
+.ab-s b{display:block;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1}
+.ab-s span:not(.ab-i){color:var(--muted);font-size:14px}
+@media (max-width:520px){.ab-s{padding:22px 12px;gap:10px}.ab-i{width:38px;height:38px}}
+
+.h2-hd{text-align:center;margin-bottom:44px;display:grid;justify-items:center;gap:16px}
+.h2-hd h2{margin:0}
+.sk-sec{padding-block:84px;border-bottom:1px solid var(--line)}
+.sk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px}
+@media (max-width:900px){.sk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.sk-grid{grid-template-columns:1fr;gap:22px}}
+.sk-h{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:9px}
+.sk-h b{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--meta-soft);white-space:nowrap}
+.sk-bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.sk-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--meta),#a06bff);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.sk-grid.go .sk-bar i{width:var(--w)}
+.sk:nth-child(2) i{transition-delay:.08s}.sk:nth-child(3) i{transition-delay:.16s}.sk:nth-child(4) i{transition-delay:.24s}.sk:nth-child(5) i{transition-delay:.32s}.sk:nth-child(6) i{transition-delay:.4s}
+
+.fw-sec{padding-block:84px;border-bottom:1px solid var(--line)}
+.fw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media (max-width:900px){.fw-grid{grid-template-columns:1fr}}
+.fw{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.fw:hover{transform:translateY(-6px);border-color:rgba(79,140,255,.5)}
+.fw-v{position:relative;height:150px;background:linear-gradient(135deg,#17224a,#2a1f63 60%,#4a2350);padding:16px;display:flex;align-items:flex-end}
+.fw-n{position:absolute;left:16px;top:14px;font-family:var(--mono);font-size:12px;color:var(--meta-soft);letter-spacing:.1em}
+.fw-b{display:flex;align-items:flex-end;gap:7px;width:100%;height:84px}
+.fw-b i{flex:1;height:var(--h);border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--scale),rgba(255,122,89,.25));opacity:.9;transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fw:hover .fw-b i{transform:scaleY(1.12)}
+.fw-t{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.fw-t h3{margin:0;font-family:var(--display);font-stretch:108%;font-weight:800;font-size:21px;line-height:1.1}
+.fw-t p{margin:0;color:var(--muted);font-size:14.5px}
+.fw-s{margin-top:auto;padding-top:6px;display:grid;gap:2px}
+.fw-s b{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:19px}
+.fw-s span{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.04em}
+.fw-f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.fw-f a{font-size:13.5px;color:var(--meta-soft);text-decoration:none}
+.fw-f a:hover{color:var(--fg)}
+@media (prefers-reduced-motion:reduce){.h2-chip,.h2-fl{animation:none}.sk-bar i{transition:none}}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -649,7 +728,7 @@ body.rv-lock .wa-fab{display:none}
   <div class="wrap">
     <a class="brand" href="#top">Devamoy Sengupta<i>.</i></a>
     <div class="navlinks">
-      <a href="#results">Results</a><a href="#services">Services</a><a href="#method">Method</a><a href="#notes">Field Notes</a><a href="#playbooks">Playbooks</a><a href="#career">Career</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#results">Results</a><a href="#services">Services</a><a href="#method">Method</a><a href="#notes">Field Notes</a><a href="#playbooks">Playbooks</a><a href="#career">Career</a><a href="#contact">Contact</a>
     </div>
     <div class="nav-right">
       <a class="status-pill" href="#contact"><span class="live"></span>Taking 3 projects</a>
@@ -675,31 +754,59 @@ body.rv-lock .wa-fab{display:none}
 <header class="hero" id="top">
   <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="hero-meta">
-      <span class="label"><b>Meta Ads</b> · Performance Marketing</span>
-      <span class="label">Freelance · India &amp; International · Real Estate &amp; D2C</span>
-    </div>
-    <h1 class="name display" aria-label="Devamoy Sengupta"><span class="one" aria-hidden="true">Devamoy</span><span class="gap" aria-hidden="true"></span><span class="two" aria-hidden="true">Sengupta</span></h1>
-    <div class="hero-row">
-      <div style="padding-bottom:34px">
-        <p class="thesis">Most accounts stall at test budgets. <em>Mine scale.</em></p>
+    <div class="hero-row h2">
+      <div class="h2-copy">
+        <span class="h2-pill"><i></i>Self-employed freelancer · Meta Ads</span>
+        <h1 class="h2-name">Hi, I'm <em>Devamoy.</em><br>I make Meta ads that <span class="h2-u">scale.</span></h1>
         <p class="thesis-sub">Meta Ads for India's top real estate developers and fast-growing D2C brands. Self-employed freelancer, fully remote. I have run daily budgets of ₹1.25 lakh, with up to ₹60 lakh a month paced across 14 accounts at once, on inventory from ₹1.5 Cr to ₹100 Cr.</p>
         <div class="hero-cta">
           <a class="btn btn-meta" href="#services">See services &amp; pricing</a>
           <a class="btn btn-ghost" href="https://wa.me/917002231479?text=Hi%20Devamoy%2C%20I%20came%20across%20your%20portfolio." target="_blank" rel="noopener">WhatsApp me ↗</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/devamoysengupta/" target="_blank" rel="noopener">LinkedIn ↗</a>
         </div>
+        <div class="h2-tools"><span class="label">Tools I work with</span><div class="h2-tl"><span class="tl"><i style="--c:#4f8cff">Ma</i>Meta Ads Manager</span><span class="tl"><i style="--c:#9cc0ff">IF</i>Instant Forms</span><span class="tl"><i style="--c:#ffb04a">GA</i>Analytics 4</span><span class="tl"><i style="--c:#5ee0b0">GT</i>Tag Manager</span><span class="tl"><i style="--c:#ff7a59">HS</i>HubSpot CRM</span><span class="tl"><i style="--c:#a06bff">Ca</i>Canva</span><span class="tl"><i style="--c:#4fb7ff">Ps</i>Photoshop</span><span class="tl"><i style="--c:#ffd24a">Bi</i>Power BI</span></div></div>
       </div>
-      <div class="chart-card" aria-label="Animated chart of monthly ad spend scaling through test, learn, consolidate and scale phases up to a ₹60 lakh peak">
+      <div class="h2-vis">
+        <div class="h2-dots" aria-hidden="true"></div>
+        <div class="h2-orb" aria-hidden="true"><span>DS</span></div>
+        <span class="h2-chip" aria-hidden="true"><b>18.3%</b>lead → site visit</span>
+        <div class="h2-fl"><div class="chart-card" aria-label="Animated chart of monthly ad spend scaling through test, learn, consolidate and scale phases up to a ₹60 lakh peak">
         <div class="chart-head">
           <div><div class="k">Monthly spend · paced</div><div class="spend" id="spendNum">₹60,00,000<small id="spendDelta">▲ scaling</small></div></div>
           <span class="phase" id="phaseTag">Phase: Scale</span>
         </div>
         <canvas id="curve" aria-hidden="true"></canvas>
+      </div></div>
       </div>
     </div>
   </div>
 </header>
+
+<section class="ab" id="about" aria-label="About">
+  <div class="wrap ab-grid">
+    <div>
+      <span class="h2-pill"><i></i>About me</span>
+      <h2 class="ab-h">I turn ad spend into site visits and cheques.</h2>
+      <p class="ab-p">I run Meta Ads for real estate developers and fast-growing D2C brands, from structure and creative to tracking leads through the CRM. After 200+ real estate projects, I care less about cheap leads and more about the ones that actually show up.</p>
+      <a class="btn btn-ghost" href="#build">See how an account is built</a>
+    </div>
+    <div class="ab-stats"><div class="ab-s"><span class="ab-i"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v3M15 3v3M3.5 8h13M4.5 5h11a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg></span><div><b>2+</b><span>Years in paid media</span></div></div><div class="ab-s"><span class="ab-i"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V4.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1V17M12 8h3a1 1 0 0 1 1 1v8M2.5 17h15M7 7h2M7 10h2M7 13h2"/></svg></span><div><b>200+</b><span>Real estate projects</span></div></div><div class="ab-s"><span class="ab-i"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l4.5-5 3 3L17 5.5M12.5 5.5H17V10"/></svg></span><div><b>40+</b><span>Ad accounts run</span></div></div><div class="ab-s"><span class="ab-i"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h8M6 7.5h8M6 4c3.5 0 5 1.5 5 3.5S9.5 11 6 11l7 5.5"/></svg></span><div><b>₹60L</b><span>Peak monthly spend paced</span></div></div></div>
+  </div>
+</section>
+
+<section class="sk-sec" id="skills" aria-label="Skills">
+  <div class="wrap">
+    <div class="h2-hd"><span class="h2-pill"><i></i>My skills</span><h2 class="display">What I'm strongest at</h2></div>
+    <div class="sk-grid" id="skGrid"><div class="sk"><div class="sk-h"><span>Meta Ads lead generation</span><b>Expert</b></div><div class="sk-bar"><i style="--w:96%"></i></div></div><div class="sk"><div class="sk-h"><span>Real estate funnels, lead to site visit</span><b>Expert</b></div><div class="sk-bar"><i style="--w:94%"></i></div></div><div class="sk"><div class="sk-h"><span>Ad creative, hooks and scripts</span><b>Strong</b></div><div class="sk-bar"><i style="--w:84%"></i></div></div><div class="sk"><div class="sk-h"><span>Tracking and the CRM loop</span><b>Strong</b></div><div class="sk-bar"><i style="--w:80%"></i></div></div><div class="sk"><div class="sk-h"><span>Google Ads</span><b>Working</b></div><div class="sk-bar"><i style="--w:62%"></i></div></div><div class="sk"><div class="sk-h"><span>AI motion video ads</span><b>Working</b></div><div class="sk-bar"><i style="--w:58%"></i></div></div></div>
+  </div>
+</section>
+
+<section class="fw-sec" id="featured" aria-label="Featured work">
+  <div class="wrap">
+    <div class="h2-hd"><span class="h2-pill"><i></i>Featured work</span><h2 class="display">Some of my recent work</h2></div>
+    <div class="fw-grid"><article class="fw spot"><div class="fw-v" aria-hidden="true"><span class="fw-n">01</span><div class="fw-b"><i style="--h:30%"></i><i style="--h:52%"></i><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:58%"></i><i style="--h:88%"></i><i style="--h:76%"></i></div></div><div class="fw-t"><h3>5-project residential portfolio</h3><p>One system, a separate audience and angle for each project.</p><div class="fw-s"><b>71 leads · 13 site visits</b><span>₹59,500 over 7 days</span></div><div class="fw-f"><i class="pill good">18.3% lead → visit</i><a href="#results">View results ↗</a></div></div></article><article class="fw spot"><div class="fw-v" aria-hidden="true"><span class="fw-n">02</span><div class="fw-b"><i style="--h:20%"></i><i style="--h:34%"></i><i style="--h:28%"></i><i style="--h:46%"></i><i style="--h:62%"></i><i style="--h:54%"></i><i style="--h:80%"></i></div></div><div class="fw-t"><h3>Dual-buyer launch</h3><p>₹1 Cr family homes and ₹2.99 Cr sky villas, with no shared creative.</p><div class="fw-s"><b>134 leads · 2 site visits</b><span>5 ad sets · 28,304 reach · 1 month</span></div><div class="fw-f"><i class="pill good">1 EOI with cheque</i><a href="#results">View results ↗</a></div></div></article><article class="fw spot"><div class="fw-v" aria-hidden="true"><span class="fw-n">03</span><div class="fw-b"><i style="--h:44%"></i><i style="--h:40%"></i><i style="--h:56%"></i><i style="--h:50%"></i><i style="--h:66%"></i><i style="--h:72%"></i><i style="--h:84%"></i></div></div><div class="fw-t"><h3>Live multi-city account</h3><p>Each project set up on its own location, price and amenity profile.</p><div class="fw-s"><b>8 live campaigns</b><span>Running now</span></div><div class="fw-f"><i class="pill good">Live</i><a href="#results">View results ↗</a></div></div></article></div>
+  </div>
+</section>
 
 <section class="bld" id="build" aria-label="How one Meta Ads account is built, layer by layer">
   <div class="bld-pin">
@@ -1635,6 +1742,13 @@ body.rv-lock .wa-fab{display:none}
   }
   addEventListener('scroll',fabCheck,{passive:true});fabCheck();
 })();
+</script>
+
+<script>
+/* v4: skills bars on view */
+(function(){var g=document.getElementById('skGrid');if(!g)return;
+ if(!('IntersectionObserver' in window)){g.classList.add('go');return;}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){g.classList.add('go');io.disconnect();}});},{threshold:.3});io.observe(g);})();
 </script>
 </body>
 </html>
